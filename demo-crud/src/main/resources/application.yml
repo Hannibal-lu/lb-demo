@@ -1,0 +1,30 @@
+# ============================================================
+# 【必手写】数据库配置 —— 机试必须能默写这一段
+# ============================================================
+
+spring:
+  # ========== MySQL 数据源（机试/上线用）==========
+  datasource:
+    url: jdbc:mysql://localh  ost:3306/demo_db?useSSL=false&serverTimezone=Asia/Shanghai&characterEncoding=utf-8
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    username: root
+    password: lb73759804
+
+  # SQL 初始化：启动时自动执行 schema.sql 建表，data.sql 插数据
+  sql:
+    init:
+      mode: always
+
+# ============================================================
+# 【固定模板】MyBatis-Plus 配置
+# ============================================================
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true   # 下划线转驼峰：user_name → userName
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl  # 打印 SQL（练习用）
+  global-config:
+    db-config:
+      # 【重点】逻辑删除：必须配这三个，否则 @TableLogic 不生效
+      logic-delete-field: deleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0

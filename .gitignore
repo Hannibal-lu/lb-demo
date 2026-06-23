@@ -1,0 +1,17 @@
+# Claude 本地配置
+.claude/
+
+# IDE 配置
+.idea/
+
+# Maven 编译输出
+target/
+*.class
+
+# 依赖
+node_modules/
+
+# 系统文件
+Thumbs.db
+Desktop.ini
+*.log
